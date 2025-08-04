@@ -1,0 +1,22 @@
+package spring.mvc.spring_pj_ict05.dao;
+
+public interface ProductDAO {
+
+	//상품등록
+	public int productInsert(int num);
+	
+	//상품개수
+	public void productCnt();
+	
+	//상품목록
+	public int productList(Map<String, Object> map);
+	
+	//상픔상세페이지
+	public int productDetail(?);
+
+	//상품수정
+	public int productUpdate(?);
+
+	//상품삭제
+	public int productDelete(?);
+}

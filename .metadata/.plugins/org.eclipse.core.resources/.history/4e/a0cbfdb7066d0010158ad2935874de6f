@@ -1,0 +1,38 @@
+package spring.mvc.basic_ict05.ch09;
+
+public class SamsungTV implements TV{
+	
+	
+	public SamsungTV() {
+		System.out.println("디폴트 생성자");
+	}
+
+	
+	@Override
+	public void powerOn() {
+		System.out.println("SamsungTV - powerOn()");
+	}
+	
+
+	@Override
+	public void powerOff() {
+		System.out.println("SamsungTV - powerOff()");
+	}
+
+	@Override
+	public void volumUp() {
+		sony.volumUp();
+	}
+
+	@Override
+	public void volumDown() {
+		sony.volumDown();
+	}
+	
+	public void printInfo() {
+		System.out.println("sony 주소 : "+sony);
+		System.out.println("브랜드 : "+brand);
+		System.out.println("가격 : "+price);
+	}
+
+}

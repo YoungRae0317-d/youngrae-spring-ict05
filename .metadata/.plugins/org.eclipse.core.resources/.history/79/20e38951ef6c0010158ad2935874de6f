@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans 
+	http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<!-- 방법.2 -->
+
+	<!-- DI(Dependency Injection) -2)Setter Injection -->
+	<bean id="tv" class="spring.mvc.basic_ict05.ch06.SamsungTV">
+		<property name="sony" ref="sony" />
+	</bean>
+	
+	<!-- SonySpeaker sony = new SonySpeaker(); -->
+	<bean id="sony" class="spring.mvc.basic_ict05.ch06.SonySpeaker" />
+	
+</beans>

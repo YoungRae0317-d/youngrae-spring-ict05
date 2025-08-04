@@ -1,0 +1,28 @@
+package com.spring.mvc_ict05;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+public class MyController {
+	
+	private static final Logger logger = LoggerFactory.getLogger(MyController.class);
+	// http://localhost/mvc_ict05/member => http://localhost/세번째 패키지명/url
+	@RequestMapping("member")
+	public String member(Model model) {
+		String id = "hong";
+		String password = "1234";
+		String name = "홍길동";
+		String email = "hong@naver.com";
+		logger.info("url => member"); 
+		//model.addAttribute("속성키", "value");
+		model.addAttribute("ID", id);
+		model.addAttribute("PASSWORD", password);
+		model.addAttribute("NAME", name);
+		model.addAttribute("EMAIL", email);
+		return "test/member"; //	webapp/WEB-INF/views/ + test/member + .jsp
+	}
+}

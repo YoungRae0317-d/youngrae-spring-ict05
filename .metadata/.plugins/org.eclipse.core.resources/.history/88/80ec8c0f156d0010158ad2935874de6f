@@ -1,0 +1,7 @@
+package com.spring.mvc_ict05;
+
+
+@Controller
+public class MyController {
+
+}

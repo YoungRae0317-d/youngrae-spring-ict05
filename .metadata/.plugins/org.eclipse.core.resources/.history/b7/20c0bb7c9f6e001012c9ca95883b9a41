@@ -1,0 +1,331 @@
+package spring.mvc.spring_pj_ict05.dao;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import javax.naming.Context;
+import javax.naming.InitialContext;
+import javax.naming.NamingException;
+import javax.sql.DataSource;
+
+import org.apache.ibatis.session.SqlSession;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
+import spring.mvc.spring_pj_ict05.dto.BoardCommentDTO;
+import spring.mvc.spring_pj_ict05.dto.BoardDTO;
+
+
+@Repository
+public class BoardDAOImpl implements BoardDAO{
+
+	@Autowired
+	private SqlSession sqlSession;
+	
+	
+	//게시글 목록
+	@Override
+	public List<BoardDTO> boardList(Map<String, Object> map) {
+		System.out.println("BoardDAOImpl - boardList()");
+		//1. list 생성
+		//데이터가 존재하면
+		//2.dto 생성
+		//3. dto에 1건의 rs 게시글 정보를 담는다.
+		//4. list에 dto를 추가한다.
+		// 5. list를 리턴
+		List<BoardDTO> list = sqlSession.selectList("spring.mvc.spring_pj_ict05.dao.BoardDAO.boardList", map);
+		return list;
+	}
+
+	//게시글 개수 구하기
+	@Override
+	public int boardCnt() {
+		System.out.println("BoardDAOImpl - boardCnt()");
+		
+		int total = sqlSession.selectOne("spring.mvc.spring_pj_ict05.dao.BoardDAO.boardCnt");
+		return total;
+	}
+
+	//조회수 증가
+	@Override
+	public void plusReadCnt(int num) {
+		System.out.println("BoardDAOImpl - plusReadCnt()");
+			String sql="UPDATE mvc_board_tbl SET b_readCnt = b_readCnt+1 WHERE b_num= ?";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setInt(1, num);
+			pstmt.executeUpdate();
+			
+	}
+
+	//게시글 상세 처리
+	@Override
+	public BoardDTO getBoardDetail(int num) {
+		System.out.println("BoardDAOImpl - getBoardDetail()");
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		BoardDTO dto = new BoardDTO();
+		
+		try {
+			conn = dataSource.getConnection();
+			String sql ="SELECT * FROM mvc_board_tbl WHERE b_num=?";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setInt(1, num);
+			rs = pstmt.executeQuery();
+			if(rs.next()) {
+				dto.setB_num(rs.getInt("b_num"));
+				dto.setB_title(rs.getString("b_title"));
+				dto.setB_content(rs.getString("b_content"));
+				dto.setB_writer(rs.getString("b_writer"));
+				dto.setB_password(rs.getString("b_password"));
+				dto.setB_readCnt(rs.getInt("b_readCnt"));
+				dto.setB_regDate(rs.getDate("b_regDate"));
+				dto.setB_comment_count(rs.getInt("b_comment_count"));
+			}
+		}catch(SQLException e) {
+			e.printStackTrace();
+		}finally {
+			try {
+				if(pstmt!=null)pstmt.close();
+				if(conn!=null)conn.close();
+				if(rs!=null)rs.close();
+			}catch(SQLException e) {
+				e.printStackTrace();
+			}finally {
+				
+			}
+		}
+		return dto;
+	}
+
+//	//게시글 수정삭제 버튼 클릭시 - 비밀번호 인증처리
+//	@Override
+//	public int password_chk(int num, String password) {
+//		System.out.println("BoardDAOImpl - password_chk()");
+//		Connection conn = null;
+//		PreparedStatement pstmt = null;
+//		ResultSet rs = null;
+//		int selectCnt = 0;
+//		try {
+//			conn = dataSource.getConnection();
+//			String sql = "SELECT count(*) AS cnt FROM mvc_board_tbl "
+//					+ "WHERE b_num=? "
+//					+ "AND b_password=? ";			
+//			pstmt = conn.prepareStatement(sql);
+//			pstmt.setInt(1, num);
+//			pstmt.setString(2, password);
+//			rs = pstmt.executeQuery();
+//			if(rs.next()) {
+//				selectCnt=rs.getInt("cnt");
+//			}	
+//		}catch(SQLException e) {
+//			e.printStackTrace();
+//		}finally {
+//			try {
+//				if(pstmt!=null)pstmt.close();
+//				if(conn!=null)conn.close();
+//				if(rs!=null)rs.close();
+//			}catch(SQLException e) {
+//				e.printStackTrace();
+//			}finally {
+//			}
+//		}
+//		return selectCnt;
+//	}
+//
+//	//게시글 수정 처리
+//	@Override
+//	public void updateBoard(BoardDTO dto) {
+//		System.out.println("BoardDAOImpl - password_chk()");
+//		Connection conn = null;
+//		PreparedStatement pstmt = null;
+//		try {
+//			conn = dataSource.getConnection();
+//			String sql = "UPDATE mvc_board_tbl "
+//					+ "SET b_password = ? "
+//					+ "	,b_title= ? "
+//					+ "	,b_content = ? "
+//					+ "WHERE b_num= ? ";			
+//			pstmt = conn.prepareStatement(sql);
+//			pstmt.setString(1, dto.getB_password());
+//			pstmt.setString(2, dto.getB_title());
+//			pstmt.setString(3, dto.getB_content());
+//			pstmt.setInt(4, dto.getB_num());
+//			
+//			pstmt.executeUpdate();
+//			
+//			
+//		}catch(SQLException e) {
+//			e.printStackTrace();
+//		}finally {
+//			try {
+//				if(pstmt!=null)pstmt.close();
+//				if(conn!=null)conn.close();
+//			}catch(SQLException e) {
+//				e.printStackTrace();
+//			}finally {
+//			}
+//		}
+//	}
+//
+//	//게시글 삭제 처리
+//	@Override
+//	public void deleteBoard(int board_num) {
+//		System.out.println("BoardDAOImpl - deleteBoard()");
+//		Connection conn = null;
+//		PreparedStatement pstmt = null;
+//		try {
+//			conn = dataSource.getConnection();
+//			/*
+//			 * String sql = "DELETE FROM mvc_board_tbl " + "WHERE b_num = ? ";
+//			 */
+//			String sql = "UPDATE mvc_board_tbl "
+//					+ " SET b_show='N' "
+//					+ " WHERE b_num = ? ";
+//			pstmt = conn.prepareStatement(sql);
+//			pstmt.setInt(1, board_num);
+//			
+//			pstmt.executeUpdate();
+//			
+//			
+//		}catch(SQLException e) {
+//			e.printStackTrace();
+//		}finally {
+//			try {
+//				if(pstmt!=null)pstmt.close();
+//				if(conn!=null)conn.close();
+//			}catch(SQLException e) {
+//				e.printStackTrace();
+//			}finally {
+//			}
+//		}
+//	}
+//
+//	//게시글 작성 처리
+//	@Override
+//	public void insertBoard(BoardDTO dto) {
+//		System.out.println("BoardDAOImpl - insertBoard()");
+//		Connection conn = null;
+//		PreparedStatement pstmt = null;
+//		
+//		try {
+//			conn = dataSource.getConnection();
+//			String sql = "INSERT INTO mvc_board_tbl(b_num, b_title, b_content, b_writer, b_password, b_readCnt, b_regDate, b_comment_count) "
+//					+ "		VALUES((SELECT NVL(MAX(b_num)+1, 1) FROM mvc_board_tbl), ?, ?, ?, ?, 0, sysdate, 0) ";
+//			pstmt = conn.prepareStatement(sql);
+//			pstmt.setString(1, dto.getB_title());
+//			pstmt.setString(2, dto.getB_content());
+//			pstmt.setString(3, dto.getB_writer());
+//			pstmt.setString(4, dto.getB_password());
+//			pstmt.executeUpdate();
+//		}catch(SQLException e) {
+//			e.printStackTrace();
+//		}finally {
+//			try {
+//				if(pstmt != null)pstmt.close();
+//				if(conn != null)conn.close();
+//			}catch(SQLException e) {
+//				e.printStackTrace();
+//			}finally {
+//				
+//			}
+//		}
+//	}
+//
+//	//댓글 작성 처리
+//	@Override
+//	public void insertComment(BoardCommentDTO dto) {
+//		System.out.println("BoardDAOImpl - insertCommnet()");
+//		Connection conn = null;
+//		PreparedStatement pstmt = null;
+//		
+//		try {
+//			conn = dataSource.getConnection();
+//			String sql = "INSERT INTO mvc_comment_tbl(c_comment_num, c_board_num, c_writer, c_content, c_regDate) "
+//					+ " VALUES((SELECT NVL(MAX(c_comment_num)+1,1) FROM mvc_comment_tbl), ?, ?, ?, sysdate) ";
+//			pstmt = conn.prepareStatement(sql);
+//			pstmt.setInt(1, dto.getC_board_num());
+//			pstmt.setString(2, dto.getC_writer());
+//			pstmt.setString(3, dto.getC_content());
+//			pstmt.executeUpdate();
+//		}catch(SQLException e) {
+//			e.printStackTrace();
+//		}finally {
+//			try {
+//				if(pstmt != null)pstmt.close();
+//				if(conn != null)conn.close();
+//			}catch(SQLException e) {
+//				e.printStackTrace();
+//			}finally {
+//				
+//			}
+//		}
+//	}
+//
+//	//댓글 목록
+//	@Override
+//	public List<BoardCommentDTO> commentList(int board_num) {
+//		System.out.println("BoardDAOImpl - commentList()");
+//		
+//		Connection conn = null; //오라클연결
+//		PreparedStatement pstmt = null;	//sql문장
+//		ResultSet rs = null;	//select결과
+//		
+//		//1. list 생성
+//		List<BoardCommentDTO> list = new ArrayList<BoardCommentDTO>();
+//		
+//		try {
+//			conn = dataSource.getConnection();
+//			
+//			String sql = "SELECT * "
+//					+ " FROM (SELECT A.* "
+//					+ "	 	   , rownum AS rn"
+//					+ "		FROM (SELECT * FROM mvc_comment_tbl c,"
+//					+ "							mvc_board_tbl b "
+//					+ "				      WHERE b.B_NUM = c.C_BOARD_NUM "
+//					+ "				      AND b_num = ? "
+//					+ "		  		   ORDER BY c.C_COMMENT_NUM DESC) A ) "
+//					+ " ORDER BY rn DESC ";
+//			
+//			pstmt = conn.prepareStatement(sql);
+//			pstmt.setInt(1, board_num);
+//			
+//			rs= pstmt.executeQuery();
+//			
+//			//데이터가 존재하면
+//			while(rs.next()) {
+//				//2.dto 생성
+//				BoardCommentDTO dto = new BoardCommentDTO();
+//				//3. dto에 1건의 rs 게시글 정보를 담는다.
+//				dto.setC_comment_num(rs.getInt("rn"));
+//				dto.setC_board_num(rs.getInt("c_board_num"));
+//				dto.setC_writer(rs.getString("c_writer"));
+//				dto.setC_content(rs.getString("c_content"));
+//				dto.setC_regDate(rs.getDate("c_regDate"));
+//				//4. list에 dto를 추가한다.
+//				list.add(dto);
+//			}
+//		}catch(SQLException e){
+//			e.printStackTrace();
+//		}finally {
+//			try {
+//				if(rs!=null)rs.close();
+//				if(pstmt != null) pstmt.close();
+//				if(conn != null) conn.close();
+//			}catch(SQLException e){
+//				e.printStackTrace();
+//			}finally {
+//				
+//			}
+//		}
+//		
+//		// 5. list를 리턴
+//		return list;
+//	}
+
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans 
+	http://www.springframework.org/schema/beans/spring-beans.xsd">
+	<!-- 방법.1 -->
+	<!-- 매개변수 생성자 호출 -->
+	SamsungTV tv = new SamsungTV(sony주소값, "삼성", "120" );
+	tv.sony;
+	tv.brand
+	
+	<!-- 방법.2 -->
+
+	<bean id="tv" class="spring.mvc.basic_ict05.ch04.SamsungTV" />	<!-- 디폴트 생성자 호출 -->
+	
+	<!-- 매개변수 생성자 호출 -->
+	<bean id="tv" class="spring.mvc.basic_ict05.ch04.SamsungTV" />
+</beans>

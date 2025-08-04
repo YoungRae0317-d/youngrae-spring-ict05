@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans 
+	http://www.springframework.org/schema/beans/spring-beans.xsd">
+	
+	<!-- 방법.2 -->
+	<!-- 디폴트 생성자 호출 -->
+	<!-- <bean id="tv" class="spring.mvc.basic_ict05.ch04.SamsungTV" /> -->	
+	<!-- index 생략시 순서대로 들어감, 생략안하면 정확하게 index의 순서값을 지정해야 함 -->
+	<!-- 매개변수 생성자 호출 -->
+	<bean id="tv" class="spring.mvc.basic_ict05.ch05.LgTV">
+		<constructor-arg index="0" ref="apple"/>
+		<constructor-arg index="1" value="애플" />
+		<constructor-arg index="2" value="200" />
+		<constructor-arg index="3" value="10" />
+	</bean>
+	
+	<!-- SonySpeaker sony = new SonySpeaker(); -->
+	<bean id="apple" class="spring.mvc.basic_ict05.ch05.AppleSpeaker" />
+	
+</beans>

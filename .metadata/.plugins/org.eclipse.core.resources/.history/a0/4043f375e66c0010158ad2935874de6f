@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans 
+	http://www.springframework.org/schema/beans/spring-beans.xsd">
+	<!-- 방법.1 -->
+	<!-- 매개변수 생성자 호출 -->
+	<!-- SamsungTV tv = new SamsungTV(new SonySpeaker(), "삼성", 120); -->
+	
+	
+	<!-- 방법.2 -->
+	<!-- 디폴트 생성자 호출 -->
+	<!-- <bean id="tv" class="spring.mvc.basic_ict05.ch04.SamsungTV" /> -->	
+	
+	<!-- 매개변수 생성자 호출 -->
+	<bean id="tv" class="spring.mvc.basic_ict05.ch04.SamsungTV">
+		<constructor-arg index="0" value="new SonySpeaker()"/>
+		<constructor-arg value="삼성" />
+		<constructor-arg value="120" />
+	</bean>
+	
+	<!-- SonySpeaker sony = new SonySpeaker(); -->
+	<bean id="sony" class="spring.mvc.basic_ict05.ch04.SonySpeaker"/>
+	
+</beans>

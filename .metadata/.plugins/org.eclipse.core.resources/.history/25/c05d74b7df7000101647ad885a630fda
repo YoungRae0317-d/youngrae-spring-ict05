@@ -1,0 +1,26 @@
+package spring.mvc.spring_pj_ict05.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+
+import spring.mvc.spring_pj_ict05.service.ProductServiceImpl;
+
+@Controller
+public class ProductController {
+	
+	@Autowired
+	private ProductServiceImpl service;
+	
+	//상품등록
+	@RequestMap
+	//상품목록
+	
+	//상품상세페이지
+	
+	//상품수정
+	
+	//상품삭제
+	
+
+	
+}

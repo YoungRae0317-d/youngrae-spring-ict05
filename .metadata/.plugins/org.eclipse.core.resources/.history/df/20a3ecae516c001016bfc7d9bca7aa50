@@ -1,0 +1,25 @@
+package spring.mvc.basic_ict05.ch01;
+
+public class SamsungTV implements TV{
+
+	@Override
+	public void powerOn() {
+		System.out.println("SamsungTV - powerOn()");
+	}
+
+	@Override
+	public void powerOff() {
+		System.out.println("SamsungTV - powerOff()");
+	}
+
+	@Override
+	public void volumUp() {
+		System.out.println("SamsungTV - volumUp()");
+	}
+
+	@Override
+	public void volumDown() {
+		System.out.println("SamsungTV - volumDown()");
+	}
+
+}

@@ -1,0 +1,20 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<h3>member Info</h3>
+${ID}<br>
+${PASSWORD}<br>
+${NAME}<br>
+${EMAIL}<br>
+${id}<br>
+${password}<br>
+${name}<br>
+${email}<br>
+</body>
+</html>

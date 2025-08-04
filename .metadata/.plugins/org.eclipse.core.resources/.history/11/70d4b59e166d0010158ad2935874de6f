@@ -1,0 +1,14 @@
+package com.spring.mvc_ict05;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+public class MyController {
+	
+	@RequestMapping("member")
+	public String member() {
+		
+		return "test/member";
+	}
+}

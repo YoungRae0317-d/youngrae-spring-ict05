@@ -1,0 +1,21 @@
+package spring.mvc.spring_pj_ict05.service;
+
+import javax.servlet.http.HttpServletResponse;
+
+import org.springframework.ui.Model;
+import org.springframework.web.multipart.MultipartHttpServletRequest;
+
+public interface ProductService {
+	
+	//상품등록 - MultipartHttpServletRequest request(등록/수정할때만)
+	public void productAddAction(MultipartHttpServletRequest request, HttpServletResponse response, Model model);
+	//상품목록
+	
+	//상픔상세페이지
+	
+	//상품수정 - MultipartHttpServletRequest request(등록/수정할때만)
+	
+	//상품삭제
+	
+	
+}

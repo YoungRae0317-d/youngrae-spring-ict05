@@ -1,0 +1,15 @@
+package com.spring.mvc_ict05;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+public class MyController {
+	
+	// http://localhost/mvc_ict05/member => http://localhost/세번째 패키지명/url
+	@RequestMapping("member")
+	public String member(Model model) {
+		
+		return "test/member"; //	webapp/WEB-INF/views/ + test/member + .jsp
+	}
+}
